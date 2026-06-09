@@ -45,7 +45,7 @@ mvn -version      # should print Apache Maven 3.x
 3. Clone **your fork**:
 
 ```bash
-git clone https://github.com/<YOUR-USERNAME>/book-library.git
+git clone https://github.com/pavel-trufanov/book-library.git
 cd book-library
 ```
 
