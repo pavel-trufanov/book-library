@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "Book Library API",
+    "description": "CRUD endpoints for the Book Library trainee project.\n\nAll requests use HTTP Basic Auth: admin / password.\nMake sure the Spring Boot application is running on http://localhost:8080 before sending requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      { "key": "username", "value": "admin", "type": "string" },
+      { "key": "password", "value": "password", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "Get All Books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/books",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "books"]
+        },
+        "description": "Returns a list of all books in the library.\nExpect: 200 OK with a JSON array."
+      }
+    },
+    {
+      "name": "Get Book by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/books/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "books", "1"]
+        },
+        "description": "Returns a single book by its ID.\nTry changing the ID to 999 to see a 404 error."
+      }
+    },
+    {
+      "name": "Create Book",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Refactoring\",\n  \"author\": \"Martin Fowler\",\n  \"isbn\": \"978-0-13-468599-1\",\n  \"genre\": \"Technology\",\n  \"publishedYear\": 2018\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/books",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "books"]
+        },
+        "description": "Creates a new book.\nExpect: 201 Created with the saved book including its new ID.\n\nTip: try sending the same request twice — the second attempt should return 409 Conflict."
+      }
+    },
+    {
+      "name": "Update Book",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"The Pragmatic Programmer (Updated Edition)\",\n  \"author\": \"David Thomas & Andrew Hunt\",\n  \"isbn\": \"978-0-13-595705-9\",\n  \"genre\": \"Technology\",\n  \"publishedYear\": 2019\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/books/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "books", "1"]
+        },
+        "description": "Replaces an existing book with the provided data.\nExpect: 200 OK with the updated book."
+      }
+    },
+    {
+      "name": "Delete Book",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/books/8",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "books", "8"]
+        },
+        "description": "Deletes a book by its ID.\nExpect: 204 No Content (empty response body — that is normal for a successful delete).\n\nTip: after deleting, use 'Get All Books' to confirm it is gone."
+      }
+    }
+  ]
+}

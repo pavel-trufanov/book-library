@@ -1,0 +1,25 @@
+# Maven build output
+target/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.eclipse/
+.settings/
+.project
+.classpath
+*.iws
+*.ipr
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Spring Boot
+*.log
+logs/
+
+# Maven wrapper cache
+.mvn/repository/
